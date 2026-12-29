@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#28374f">
+    <meta name="description" content="A lily grows from code into a sunlit garden, made for My Vicky.">
+    <title>For My Vicky — A Lily Garden</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="garden" id="garden">
+      <div class="film-frame">
+        <video
+          id="scene"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          aria-label="An animated lily growing and blooming from code glyphs in a 3D dawn meadow."
+        ></video>
+      </div>
+      <div class="shade" aria-hidden="true"></div>
+      <header class="heading">
+        <p class="eyebrow">A GARDEN AT GOLDEN HOUR</p>
+        <h1>For My Vicky</h1>
+      </header>
+      <section class="invitation" aria-live="polite">
+        <p id="caption">A little lily, opening just for you.</p>
+        <button id="open-garden" type="button" aria-label="Open the field of lilies">
+          <span>Touch the lily</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="hint" id="hint">A meadow is waiting beyond the bloom.</p>
+      </section>
+      <button class="back" id="back" type="button" hidden>← &nbsp; Back to one lily</button>
+      <p class="signature" aria-hidden="true">with love, always</p>
+      <noscript>This garden needs JavaScript to play. Please enable JavaScript in your browser.</noscript>
+    </main>
+  </body>
+</html>

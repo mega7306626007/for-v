@@ -1,0 +1,263 @@
+:root {
+  color-scheme: dark;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #28374f;
+  color: #fff8f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+}
+
+button {
+  font: inherit;
+}
+
+.garden {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 47%, rgb(239 190 153 / 27%), transparent 48%),
+    radial-gradient(ellipse at 15% 15%, rgb(116 131 161 / 38%), transparent 42%),
+    linear-gradient(180deg, #28374f, #8b7182 48%, #d7a47f 82%, #53694c);
+}
+
+.film-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 56.25svh);
+  height: min(100svh, 177.78vw);
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  background: #11151e;
+  box-shadow: 0 0 100px rgb(26 33 43 / 28%);
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  touch-action: manipulation;
+  transition: opacity 450ms ease;
+}
+
+.garden.is-transitioning #scene {
+  opacity: 0;
+}
+
+.shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(15 20 32 / 22%), transparent 30%, transparent 65%, rgb(15 23 25 / 22%)),
+    radial-gradient(ellipse at 50% 48%, transparent 35%, rgb(18 24 31 / 22%));
+}
+
+.heading,
+.invitation,
+.signature,
+.back {
+  position: absolute;
+  z-index: 2;
+}
+
+.heading {
+  top: clamp(32px, 7vh, 76px);
+  left: 50%;
+  width: min(90%, 520px);
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #f7dbc4;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(44px, 7vw, 72px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-shadow: 0 2px 28px rgb(12 17 20 / 45%);
+}
+
+.invitation {
+  bottom: clamp(48px, 8vh, 82px);
+  left: 50%;
+  width: min(90%, 420px);
+  text-align: center;
+  transform: translateX(-50%);
+  transition: opacity 450ms ease, transform 450ms ease;
+}
+
+.invitation p {
+  margin: 0;
+}
+
+#caption {
+  margin-bottom: 19px;
+  color: #fff5ec;
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 2.5vw, 22px);
+}
+
+#open-garden {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  padding: 0 19px 0 22px;
+  border: 1px solid rgb(255 246 235 / 52%);
+  border-radius: 999px;
+  background: rgb(255 247 239 / 13%);
+  color: #fffaf5;
+  cursor: pointer;
+  font-size: 13px;
+  letter-spacing: 0.035em;
+  backdrop-filter: blur(12px);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+#open-garden:hover {
+  transform: translateY(-2px);
+  border-color: rgb(255 246 235 / 88%);
+  background: rgb(255 247 239 / 21%);
+}
+
+#open-garden:focus-visible,
+.back:focus-visible {
+  outline: 2px solid #fff4d8;
+  outline-offset: 4px;
+}
+
+.button-arrow {
+  color: #f3c7b1;
+  font-size: 16px;
+}
+
+.hint {
+  margin-top: 13px !important;
+  color: rgb(255 245 236 / 70%);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+
+.signature {
+  right: max(24px, 5vw);
+  bottom: 24px;
+  color: rgb(255 245 236 / 70%);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.back {
+  top: 28px;
+  left: 28px;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 246 235 / 42%);
+  border-radius: 999px;
+  background: rgb(14 22 28 / 48%);
+  color: #fff8f1;
+  cursor: pointer;
+  font-size: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.back[hidden] {
+  display: none;
+}
+
+.garden.is-wide .invitation {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+}
+
+.garden.has-error.is-wide .invitation {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.garden.is-wide .signature {
+  opacity: 0;
+}
+
+noscript {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #111a24;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .heading {
+    top: 7vh;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+  }
+
+  .invitation {
+    bottom: max(54px, 9vh);
+  }
+
+  .back {
+    top: 18px;
+    left: 18px;
+  }
+
+  .signature {
+    right: 18px;
+    bottom: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation,
+  .signature,
+  #open-garden {
+    transition-duration: 0.01ms;
+  }
+}
